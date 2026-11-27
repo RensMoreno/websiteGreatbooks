@@ -1,0 +1,1898 @@
+<!DOCTYPE html>//ready for deployment
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOLIO // MAXIMA — Maximalist Brutalist Literary Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F6F1E7;
+      --bg-card: #FFFFFF;
+      --ink: #0D0D0D;
+      --volt: #FFE600;
+      --magenta: #FF2E93; 
+      --cobalt: #1D4ED8;
+      --vermilion: #FF5722;
+      --acid-mint: #00E676;
+      --lavender: #C4B5FD;
+      --border-thick: 4px solid var(--ink);
+      --border-med: 3px solid var(--ink);
+      --shadow-sm: 4px 4px 0px var(--ink);
+      --shadow-md: 8px 8px 0px var(--ink);
+      --shadow-lg: 12px 12px 0px var(--ink);
+      --font-display: 'Archivo Black', sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Space Grotesk', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      /* Maximalist layered architectural dot + crosshatch texture */
+      background-image:
+        radial-gradient(var(--ink) 1.25px, transparent 1.25px),
+        linear-gradient(to right, rgba(13, 13, 13, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 13, 13, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px, 96px 96px, 96px 96px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    /* ================= TOP NAVIGATION BAR ================= */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--volt);
+      border-bottom: var(--border-thick);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      justify-content: space-between;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--ink);
+      color: var(--volt);
+      border-right: var(--border-thick);
+      text-decoration: none;
+      position: relative;
+    }
+
+    .brand-badge {
+      background: var(--magenta);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border: 2px solid var(--volt);
+      transform: rotate(-4deg);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: stretch;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-right: var(--border-med);
+      padding: 14px 22px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.12s ease, color 0.12s ease;
+      position: relative;
+    }
+
+    .nav-tab:first-child {
+      border-left: var(--border-med);
+    }
+
+    .nav-tab:hover {
+      background: #FFFFFF;
+    }
+
+    .nav-tab.active {
+      background: var(--magenta);
+      color: #FFFFFF;
+      text-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .nav-tab .tab-count {
+      background: var(--ink);
+      color: var(--volt);
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      padding: 10px 18px;
+      background: var(--acid-mint);
+      border-left: var(--border-thick);
+    }
+
+    .btn-add-trigger {
+      background: var(--vermilion);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border: var(--border-med);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-add-trigger:hover {
+      background: var(--cobalt);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .btn-add-trigger:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    /* ================= MAXIMALIST KINETIC TICKER ================= */
+    .ticker-wrap {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-bottom: var(--border-thick);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 7px 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: marquee 32s linear infinite;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      margin-right: 36px;
+    }
+
+    .ticker-highlight {
+      background: var(--volt);
+      color: var(--ink);
+      padding: 1px 6px;
+      font-weight: 700;
+      margin: 0 4px;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ================= HERO / MAXIMALIST BANNER ================= */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    .hero-panel {
+      background: #FFFFFF;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-lg);
+      padding: 28px;
+      margin-bottom: 32px;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      overflow: hidden;
+    }
+
+    /* Corner registration crosses */
+    .hero-panel::before {
+      content: "+ ARCHIVE SYSTEM // MAX-BRUTAL v2.6 +";
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-left: var(--border-med);
+      border-bottom: var(--border-med);
+    }
+
+    .hero-sticker {
+      display: inline-block;
+      background: var(--volt);
+      border: var(--border-med);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      transform: rotate(-1.5deg);
+      margin-bottom: 12px;
+    }
+
+    .hero-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 0.98;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero-heading em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 900;
+      background: var(--magenta);
+      color: #FFFFFF;
+      padding: 0 10px;
+      border: var(--border-med);
+      display: inline-block;
+      transform: rotate(1deg);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      max-width: 62ch;
+      font-weight: 500;
+    }
+
+    .stats-mosaic {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      align-self: center;
+      margin-top: 12px;
+    }
+
+    .stat-tile {
+      border: var(--border-med);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-tile:nth-child(1) { background: var(--volt); }
+    .stat-tile:nth-child(2) { background: var(--lavender); }
+    .stat-tile:nth-child(3) { background: var(--acid-mint); }
+    .stat-tile:nth-child(4) { background: var(--vermilion); color: #FFFFFF; }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    /* ================= CONTROL BAR (SEARCH + FILTERS) ================= */
+    .control-bar {
+      background: var(--lavender);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-md);
+      padding: 16px;
+      margin-bottom: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      display: flex;
+      align-items: center;
+      background: #FFFFFF;
+      border: var(--border-med);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box span {
+      padding: 10px 12px;
+      background: var(--ink);
+      color: var(--volt);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: transparent;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: #FFFFFF;
+      border: var(--border-med);
+      box-shadow: 3px 3px 0px var(--ink);
+      padding: 7px 13px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--volt);
+      transform: translate(-1px, -1px);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--volt);
+    }
+
+    /* ================= VIEW SECTIONS ================= */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .section-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: var(--border-thick);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-tag {
+      background: var(--ink);
+      color: var(--acid-mint);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+    }
+
+    /* ================= HIGHLIGHTED GRID (MAXIMALIST CARDS) ================= */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .work-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 11px 11px 0px var(--ink);
+    }
+
+    /* Alternating maximalist header accent bars */
+    .work-card:nth-child(4n+1) .card-top-strip { background: var(--volt); }
+    .work-card:nth-child(4n+2) .card-top-strip { background: var(--magenta); color: #FFFFFF; }
+    .work-card:nth-child(4n+3) .card-top-strip { background: var(--acid-mint); }
+    .work-card:nth-child(4n+4) .card-top-strip { background: var(--cobalt); color: #FFFFFF; }
+
+    .card-top-strip {
+      border-bottom: var(--border-med);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .card-cover-wrap {
+      position: relative;
+      height: 230px;
+      border-bottom: var(--border-thick);
+      background: #1A1A1A;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .work-card:hover .card-cover-img {
+      transform: scale(1.04);
+    }
+
+    .cover-year-sticker {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: var(--volt);
+      color: var(--ink);
+      border: var(--border-med);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      transform: rotate(3deg);
+    }
+
+    .cover-genre-sticker {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 1.55rem;
+      line-height: 1.15;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .card-title:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-decoration-color: var(--magenta);
+    }
+
+    .card-author-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .author-pill {
+      background: var(--bg-paper);
+      border: 2px solid var(--ink);
+      padding: 3px 8px;
+    }
+
+    .rationale-box {
+      background: var(--bg-paper);
+      border-left: 5px solid var(--magenta);
+      border-top: 2px solid var(--ink);
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .rationale-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 4px;
+    }
+
+    .card-footer {
+      border-top: var(--border-med);
+      padding: 12px 18px;
+      background: #FAFAFA;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .external-link-btn {
+      flex: 1;
+      background: var(--volt);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      padding: 9px 12px;
+      border: var(--border-med);
+      box-shadow: 3px 3px 0px var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.12s ease, transform 0.1s ease;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .external-link-btn:hover {
+      background: var(--acid-mint);
+      transform: translate(-1px, -1px);
+    }
+
+    .btn-delete {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: var(--border-med);
+      box-shadow: 3px 3px 0px var(--ink);
+      padding: 9px 11px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-delete:hover {
+      background: var(--vermilion);
+      color: #FFFFFF;
+    }
+
+    /* ================= AUTHORS DIRECTORY VIEW ================= */
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+    }
+
+    .author-card {
+      background: #FFFFFF;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .author-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: var(--border-med);
+      padding-bottom: 12px;
+    }
+
+    .author-monogram {
+      width: 52px;
+      height: 52px;
+      background: var(--magenta);
+      color: #FFFFFF;
+      border: var(--border-med);
+      box-shadow: 3px 3px 0px var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .author-meta {
+      flex: 1;
+    }
+
+    .author-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .author-span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #444;
+      margin-top: 3px;
+    }
+
+    .author-works-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .author-work-item {
+      background: var(--bg-paper);
+      border: 2px solid var(--ink);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .author-work-info strong {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      display: block;
+    }
+
+    .author-work-info span {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .mini-link {
+      background: var(--volt);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .mini-link:hover {
+      background: var(--acid-mint);
+    }
+
+    /* ================= CHRONOLOGICAL TIMELINE VIEW ================= */
+    .timeline-wrapper {
+      position: relative;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+
+    .timeline-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 6px;
+      background: var(--ink);
+      transform: translateX(-50%);
+    }
+
+    .timeline-node {
+      position: relative;
+      width: 50%;
+      padding: 16px 36px;
+    }
+
+    .timeline-node.left {
+      left: 0;
+      text-align: left;
+    }
+
+    .timeline-node.right {
+      left: 50%;
+    }
+
+    .timeline-pin {
+      position: absolute;
+      top: 28px;
+      width: 26px;
+      height: 26px;
+      background: var(--volt);
+      border: 4px solid var(--ink);
+      z-index: 2;
+    }
+
+    .timeline-node.left .timeline-pin {
+      right: -13px;
+    }
+
+    .timeline-node.right .timeline-pin {
+      left: -13px;
+      background: var(--magenta);
+    }
+
+    .timeline-card {
+      background: #FFFFFF;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-md);
+      padding: 18px;
+      position: relative;
+    }
+
+    .timeline-year-badge {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--volt);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-flex {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .timeline-thumb {
+      width: 78px;
+      height: 102px;
+      object-fit: cover;
+      border: var(--border-med);
+      flex-shrink: 0;
+    }
+
+    .timeline-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .timeline-author {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin: 4px 0 8px;
+      color: var(--cobalt);
+    }
+
+    .timeline-note {
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    /* ================= SQUARE POP-UP ADD MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 13, 13, 0.78);
+      backdrop-filter: blur(2px);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    /* Explicit Square Box Pop-Up Architecture */
+    .square-modal {
+      width: min(640px, 95vw);
+      height: min(640px, 92vh);
+      background: var(--bg-paper);
+      border: 5px solid var(--ink);
+      box-shadow: 14px 14px 0px var(--volt), 18px 18px 0px var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      animation: popIn 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92) translateY(12px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      background: var(--magenta);
+      color: #FFFFFF;
+      border-bottom: var(--border-thick);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .modal-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      text-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .modal-close {
+      background: var(--volt);
+      color: var(--ink);
+      border: var(--border-med);
+      box-shadow: 3px 3px 0px var(--ink);
+      width: 34px;
+      height: 34px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: #FFFFFF;
+    }
+
+    .modal-body-scroll {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .brutal-input,
+    .brutal-select,
+    .brutal-textarea {
+      width: 100%;
+      background: #FFFFFF;
+      border: var(--border-med);
+      box-shadow: 3px 3px 0px var(--ink);
+      padding: 9px 11px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .brutal-input:focus,
+    .brutal-select:focus,
+    .brutal-textarea:focus {
+      background: #FFFDF0;
+      border-color: var(--cobalt);
+    }
+
+    .brutal-textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* Image Upload Dropzone inside Modal */
+    .upload-zone {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #FFFFFF;
+      border: 3px dashed var(--ink);
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .upload-zone:hover {
+      background: var(--volt);
+    }
+
+    .upload-preview-box {
+      width: 64px;
+      height: 82px;
+      border: 2px solid var(--ink);
+      background: var(--lavender);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-align: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .upload-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .upload-instructions {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .upload-instructions strong {
+      display: block;
+      font-size: 0.84rem;
+      margin-bottom: 2px;
+    }
+
+    .modal-footer {
+      border-top: var(--border-thick);
+      padding: 12px 18px;
+      background: var(--volt);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-submit-work {
+      flex: 1;
+      background: var(--acid-mint);
+      color: var(--ink);
+      border: var(--border-med);
+      box-shadow: var(--shadow-sm);
+      padding: 11px 16px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-submit-work:hover {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* ================= INSPECT DOSSIER MODAL ================= */
+    .inspect-modal {
+      width: min(680px, 95vw);
+      max-height: 90vh;
+      background: #FFFFFF;
+      border: 5px solid var(--ink);
+      box-shadow: 14px 14px 0px var(--magenta);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .inspect-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .inspect-cover {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ================= TOAST NOTIFICATION ================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1500;
+      background: var(--ink);
+      color: var(--volt);
+      border: 3px solid var(--volt);
+      box-shadow: var(--shadow-md);
+      padding: 12px 18px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transform: translateY(140%);
+      transition: transform 0.2s ease;
+    }
+
+    .toast-banner.show {
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      background: #FFFFFF;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-md);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    /* ================= RESPONSIVE ADAPTATIONS ================= */
+    @media (max-width: 900px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+      }
+      .timeline-wrapper::before {
+        left: 20px;
+      }
+      .timeline-node {
+        width: 100%;
+        left: 0 !important;
+        padding-left: 52px;
+        padding-right: 12px;
+      }
+      .timeline-pin {
+        left: 7px !important;
+        right: auto !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-nav {
+        flex-direction: column;
+      }
+      .brand-block {
+        border-right: none;
+        border-bottom: var(--border-med);
+        justify-content: space-between;
+      }
+      .nav-links {
+        width: 100%;
+        border-bottom: var(--border-med);
+      }
+      .nav-tab {
+        flex: 1;
+        justify-content: center;
+        padding: 12px 8px;
+        font-size: 0.78rem;
+      }
+      .nav-actions {
+        border-left: none;
+        justify-content: center;
+      }
+      .btn-add-trigger {
+        width: 100%;
+        justify-content: center;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .inspect-grid {
+        grid-template-columns: 1fr;
+      }
+      .square-modal {
+        height: 92vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="top-nav">
+    <a href="#highlighted" class="brand-block" onclick="switchView('highlighted'); return false;">
+      <span class="brand-title">FOLIO // MAXIMA</span>
+      <span class="brand-badge">LIT-DB</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <button class="nav-tab active" data-view="highlighted" onclick="switchView('highlighted')">
+        ★ Highlighted <span class="tab-count" id="navCountWorks">0</span>
+      </button>
+      <button class="nav-tab" data-view="authors" onclick="switchView('authors')">
+        ✎ Authors <span class="tab-count" id="navCountAuthors">0</span>
+      </button>
+      <button class="nav-tab" data-view="timeline" onclick="switchView('timeline')">
+        ⧖ Timeline
+      </button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn-add-trigger" onclick="openAddModal()">
+        + Add Literary Work
+      </button>
+    </div>
+  </header>
+
+  <!-- MAXIMALIST KINETIC MARQUEE -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">MAXIMALIST LITERARY INDEX <span class="ticker-highlight">BOOKS • POEMS • EPICS</span></span>
+      <span class="ticker-item">PRESERVING CANONICAL &amp; UNDERGROUND TEXTS <span class="ticker-highlight">HYPERLINKED ARCHIVE</span></span>
+      <span class="ticker-item">CLICK ANY WORK TO INSPECT CURATOR NOTES OR LAUNCH EXTERNAL SOURCE ↗</span>
+      <span class="ticker-item">MAXIMALIST LITERARY INDEX <span class="ticker-highlight">BOOKS • POEMS • EPICS</span></span>
+      <span class="ticker-item">PRESERVING CANONICAL &amp; UNDERGROUND TEXTS <span class="ticker-highlight">HYPERLINKED ARCHIVE</span></span>
+      <span class="ticker-item">CLICK ANY WORK TO INSPECT CURATOR NOTES OR LAUNCH EXTERNAL SOURCE ↗</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="container">
+    <!-- MAXIMALIST HERO & LIVE TELEMETRY -->
+    <section class="hero-panel">
+      <div>
+        <span class="hero-sticker">CURATORIAL REPOSITORY // OPEN STACKS</span>
+        <h1 class="hero-heading">Every Epic, Poem &amp; <em>Book</em> Worth Keeping.</h1>
+        <p class="hero-sub">
+          A tactile brutalist-maximalist reading room. Catalog literary milestones with custom cover art, document why each text matters, trace authors across eras, and jump directly to external editions via verified hyperlinks.
+        </p>
+      </div>
+
+      <div class="stats-mosaic">
+        <div class="stat-tile">
+          <span class="stat-label">Total Works</span>
+          <span class="stat-value" id="statTotalWorks">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Authors Indexed</span>
+          <span class="stat-value" id="statTotalAuthors">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Earliest Text</span>
+          <span class="stat-value" id="statEarliestYear">—</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Epics &amp; Poems</span>
+          <span class="stat-value" id="statVerseCount">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: HIGHLIGHTED WORKS -->
+    <section id="view-highlighted" class="view-section active">
+      <div class="control-bar">
+        <div class="search-box">
+          <span>FIND //</span>
+          <input type="text" id="searchInput" placeholder="Search title, author, year, or curator note..." oninput="renderAll()" />
+        </div>
+
+        <div class="filter-pills" id="genreFilters">
+          <button class="filter-btn active" data-genre="ALL" onclick="setGenreFilter('ALL')">All</button>
+          <button class="filter-btn" data-genre="Book" onclick="setGenreFilter('Book')">Books</button>
+          <button class="filter-btn" data-genre="Poem" onclick="setGenreFilter('Poem')">Poems</button>
+          <button class="filter-btn" data-genre="Epic" onclick="setGenreFilter('Epic')">Epics</button>
+          <button class="filter-btn" data-genre="Play" onclick="setGenreFilter('Play')">Plays</button>
+          <button class="filter-btn" data-genre="Other" onclick="setGenreFilter('Other')">Other</button>
+        </div>
+      </div>
+
+      <div class="section-banner">
+        <h2 class="section-title">Highlighted Literary Works <span class="section-tag" id="showingLabel">SHOWING ALL</span></h2>
+        <button class="filter-btn" onclick="resetDemoData()" title="Restore starter collection">↺ Restore Defaults</button>
+      </div>
+
+      <div class="works-grid" id="worksGrid"></div>
+    </section>
+
+    <!-- VIEW 2: AUTHORS DIRECTORY -->
+    <section id="view-authors" class="view-section">
+      <div class="section-banner">
+        <h2 class="section-title">Indexed Authors <span class="section-tag">GROUPED BY CREATOR</span></h2>
+      </div>
+      <div class="authors-grid" id="authorsGrid"></div>
+    </section>
+
+    <!-- VIEW 3: CHRONOLOGICAL TIMELINE -->
+    <section id="view-timeline" class="view-section">
+      <div class="section-banner">
+        <h2 class="section-title">Chronological Timeline <span class="section-tag">OLDEST TO NEWEST</span></h2>
+      </div>
+      <div class="timeline-wrapper" id="timelineContainer"></div>
+    </section>
+  </main>
+
+  <!-- SQUARE POP-UP MODAL: ADD LITERARY WORK -->
+  <div class="modal-backdrop" id="addModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="square-modal">
+      <div class="modal-header">
+        <h2 id="addModalTitle">+ Catalog Literary Work</h2>
+        <button class="modal-close" onclick="closeAddModal()" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="addWorkForm" class="modal-body-scroll" onsubmit="handleAddWork(event)">
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="workTitle">Work Title *</label>
+            <input class="brutal-input" type="text" id="workTitle" required placeholder="e.g. The Iliad" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="workGenre">Literary Form *</label>
+            <select class="brutal-select" id="workGenre" required>
+              <option value="Book">Book / Novel</option>
+              <option value="Poem">Poem</option>
+              <option value="Epic">Epic</option>
+              <option value="Play">Play / Drama</option>
+              <option value="Other">Other Literary Work</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="workAuthor">Author *</label>
+            <input class="brutal-input" type="text" id="workAuthor" required placeholder="e.g. Homer" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="workYear">Year Written * <span>(Use - for BCE)</span></label>
+            <input class="brutal-input" type="number" id="workYear" required placeholder="e.g. -750 or 1922" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="workImageInput">Cover Image Upload <span>(Optional — Auto-Art if Empty)</span></label>
+          <label class="upload-zone" for="workImageInput">
+            <div class="upload-preview-box" id="uploadPreviewBox">NO IMG</div>
+            <div class="upload-instructions">
+              <strong id="uploadFileName">Click to upload cover image (JPG, PNG, WEBP)</strong>
+              <span>Automatically compressed &amp; framed in Brutalist border</span>
+            </div>
+          </label>
+          <input type="file" id="workImageInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="workRationale">Why Is It Added to the List? *</label>
+          <textarea class="brutal-textarea" id="workRationale" required placeholder="Write why this book, poem, or epic deserves a spot in the archive..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="workLink">External Website Link * <span>(Becomes Hyperlink)</span></label>
+          <input class="brutal-input" type="text" id="workLink" required placeholder="https://www.gutenberg.org/ebooks/..." />
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="filter-btn" onclick="closeAddModal()">Cancel</button>
+        <button type="submit" form="addWorkForm" class="btn-submit-work">Save &amp; Publish to Archive ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOSSIER INSPECT MODAL -->
+  <div class="modal-backdrop" id="inspectBackdrop" role="dialog" aria-modal="true">
+    <div class="inspect-modal" id="inspectContent"></div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-banner" id="toastBanner"></div>
+
+  <script>
+    const STORAGE_KEY = 'folio_maxima_works_v1';
+    let currentView = 'highlighted';
+    let currentGenre = 'ALL';
+    let uploadedCoverDataUrl = '';
+
+    // Helper: Generate bespoke Maximalist-Brutalist SVG Cover Art for default/text-only entries
+    function createGenerativeCover(title, author, yearLabel, bgHex, accentHex) {
+      const safeTitle = (title || 'UNTITLED').slice(0, 26).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const safeAuthor = (author || 'UNKNOWN').slice(0, 28).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="520" viewBox="0 0 400 520">
+          <rect width="400" height="520" fill="${bgHex}"/>
+          <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0D0D0D" stroke-width="2" opacity="0.22"/>
+          </pattern>
+          <rect width="400" height="520" fill="url(#grid)"/>
+          <circle cx="315" cy="115" r="78" fill="${accentHex}" stroke="#0D0D0D" stroke-width="6"/>
+          <rect x="28" y="34" width="145" height="38" fill="#0D0D0D"/>
+          <text x="40" y="59" fill="#FFE600" font-family="monospace" font-weight="bold" font-size="18">${yearLabel}</text>
+          <rect x="28" y="210" width="344" height="190" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="6"/>
+          <rect x="38" y="220" width="344" height="190" fill="none" stroke="#0D0D0D" stroke-width="4"/>
+          <text x="46" y="268" fill="#0D0D0D" font-family="Georgia, serif" font-weight="900" font-size="25">${safeTitle}</text>
+          <line x1="46" y1="295" x2="340" y2="295" stroke="#0D0D0D" stroke-width="4"/>
+          <text x="46" y="335" fill="#1D4ED8" font-family="monospace" font-weight="bold" font-size="17">${safeAuthor}</text>
+          <rect x="28" y="445" width="344" height="42" fill="#0D0D0D"/>
+          <text x="44" y="472" fill="#FFFFFF" font-family="monospace" font-weight="bold" font-size="15">FOLIO // MAXIMA ARCHIVE EDITION</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    // Curated starter dataset demonstrating Books, Poems, and Epics across centuries
+    const DEFAULT_WORKS = [
+      {
+        id: 'work-1',
+        title: 'The Odyssey',
+        genre: 'Epic',
+        author: 'Homer',
+        year: -750,
+        rationale: 'Foundational Mediterranean epic poem charting Odysseus’s ten-year homeward voyage—essential for its nonlinear framing, oral-formulaic rhythm, and meditation on memory and homecoming.',
+        link: 'https://www.gutenberg.org/ebooks/1727',
+        cover: createGenerativeCover('The Odyssey', 'HOMER', '750 BCE', '#FFE600', '#FF2E93')
+      },
+      {
+        id: 'work-2',
+        title: 'The Divine Comedy',
+        genre: 'Epic',
+        author: 'Dante Alighieri',
+        year: 1320,
+        rationale: 'Architecturally rigorous vernacular epic mapping Inferno, Purgatorio, and Paradiso in interlocking terza rima—an unmatched synthesis of medieval cosmology and political satire.',
+        link: 'https://www.gutenberg.org/ebooks/8800',
+        cover: createGenerativeCover('The Divine Comedy', 'DANTE ALIGHIERI', '1320 CE', '#FF5722', '#FFE600')
+      },
+      {
+        id: 'work-3',
+        title: 'Noli Me Tángere',
+        genre: 'Book',
+        author: 'José Rizal',
+        year: 1887,
+        rationale: 'Incisive social novel exposing colonial hypocrisy and sparking national awakening; added for its razor-sharp irony, unforgettable ensemble cast, and historical impact.',
+        link: 'https://www.gutenberg.org/ebooks/20228',
+        cover: createGenerativeCover('Noli Me Tángere', 'JOSÉ RIZAL', '1887 CE', '#00E676', '#1D4ED8')
+      },
+      {
+        id: 'work-4',
+        title: 'The Waste Land',
+        genre: 'Poem',
+        author: 'T.S. Eliot',
+        year: 1922,
+        rationale: 'High-modernist collage poem stitching mythic fragments, polyphonic voices, and post-war disillusionment into a fractured sonic landscape.',
+        link: 'https://www.poetryfoundation.org/poems/47311/the-waste-land',
+        cover: createGenerativeCover('The Waste Land', 'T.S. ELIOT', '1922 CE', '#C4B5FD', '#FF5722')
+      },
+      {
+        id: 'work-5',
+        title: 'Invisible Cities',
+        genre: 'Book',
+        author: 'Italo Calvino',
+        year: 1972,
+        rationale: 'Fifty-five prose-poem vignettes framed as dialogues between Marco Polo and Kublai Khan—pure maximalist imagination exploring memory, desire, and urban form.',
+        link: 'https://openlibrary.org/works/OL15855W/Invisible_Cities',
+        cover: createGenerativeCover('Invisible Cities', 'ITALO CALVINO', '1972 CE', '#FF2E93', '#00E676')
+      },
+      {
+        id: 'work-6',
+        title: 'Song of Myself',
+        genre: 'Poem',
+        author: 'Walt Whitman',
+        year: 1855,
+        rationale: 'Expansive free-verse celebration of democratic individuality and cosmic interconnectedness whose long cataloguing lines embody literary maximalism.',
+        link: 'https://www.poetryfoundation.org/poems/45477/song-of-myself-1892-version',
+        cover: createGenerativeCover('Song of Myself', 'WALT WHITMAN', '1855 CE', '#FFE600', '#1D4ED8')
+      }
+    ];
+
+    function loadWorks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_WORKS));
+          return [...DEFAULT_WORKS];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_WORKS];
+      } catch (err) {
+        console.error('Storage read error:', err);
+        return [...DEFAULT_WORKS];
+      }
+    }
+
+    let works = loadWorks();
+
+    function saveWorks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(works));
+      } catch (err) {
+        showToast('Storage full! Try uploading a smaller cover image.');
+      }
+    }
+
+    // Security & formatting utilities
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeURL(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return 'https://example.com';
+      if (/^javascript:/i.test(trimmed) || /^data:/i.test(trimmed)) {
+        return 'https://example.com';
+      }
+      if (!/^https?:\/\//i.test(trimmed)) {
+        return 'https://' + trimmed;
+      }
+      return trimmed;
+    }
+
+    function formatYear(yearNum) {
+      const y = Number(yearNum);
+      if (Number.isNaN(y)) return 'UNKNOWN';
+      return y < 0 ? `${Math.abs(y)} BCE` : `${y} CE`;
+    }
+
+    function getDomainLabel(url) {
+      try {
+        const u = new URL(sanitizeURL(url));
+        return u.hostname.replace(/^www\./, '');
+      } catch {
+        return 'External Link';
+      }
+    }
+
+    // View Navigation
+    function switchView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `view-${viewName}`);
+      });
+      renderAll();
+    }
+
+    function setGenreFilter(genre) {
+      currentGenre = genre;
+      document.querySelectorAll('#genreFilters .filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.genre === genre);
+      });
+      renderHighlighted();
+    }
+
+    // Update Hero & Navbar Metrics
+    function updateMetrics() {
+      const uniqueAuthors = new Set(works.map(w => w.author.trim().toLowerCase()));
+      const verseCount = works.filter(w => w.genre === 'Epic' || w.genre === 'Poem').length;
+      const sortedYears = works.map(w => Number(w.year)).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
+
+      document.getElementById('navCountWorks').textContent = works.length;
+      document.getElementById('navCountAuthors').textContent = uniqueAuthors.size;
+      document.getElementById('statTotalWorks').textContent = works.length;
+      document.getElementById('statTotalAuthors').textContent = uniqueAuthors.size;
+      document.getElementById('statVerseCount').textContent = verseCount;
+      document.getElementById('statEarliestYear').textContent = sortedYears.length ? formatYear(sortedYears[0]) : '—';
+    }
+
+    // Render View 1: Highlighted Grid
+    function renderHighlighted() {
+      const grid = document.getElementById('worksGrid');
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      const filtered = works.filter(w => {
+        const matchesGenre = currentGenre === 'ALL' || w.genre === currentGenre;
+        const matchesQuery = !query ||
+          w.title.toLowerCase().includes(query) ||
+          w.author.toLowerCase().includes(query) ||
+          w.rationale.toLowerCase().includes(query) ||
+          formatYear(w.year).toLowerCase().includes(query);
+        return matchesGenre && matchesQuery;
+      });
+
+      document.getElementById('showingLabel').textContent =
+        `SHOWING ${filtered.length} OF ${works.length}`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <h3>NO LITERARY WORKS MATCH YOUR FILTER</h3>
+            <p style="margin-bottom: 16px;">Clear your search criteria or add a new book, poem, or epic to the collection.</p>
+            <button class="btn-add-trigger" onclick="openAddModal()">+ Add Literary Work</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((work, idx) => {
+        const safeUrl = sanitizeURL(work.link);
+        const domain = escapeHTML(getDomainLabel(safeUrl));
+        const yearText = formatYear(work.year);
+        return `
+          <article class="work-card">
+            <div class="card-top-strip">
+              <span>CAT // ${String(idx + 1).padStart(3, '0')}</span>
+              <span>${escapeHTML(work.genre)}</span>
+            </div>
+
+            <div class="card-cover-wrap" onclick="openInspectModal('${escapeHTML(work.id)}')">
+              <img class="card-cover-img" src="${work.cover}" alt="Cover of ${escapeHTML(work.title)}" loading="lazy" />
+              <span class="cover-genre-sticker">${escapeHTML(work.genre)}</span>
+              <span class="cover-year-sticker">${escapeHTML(yearText)}</span>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title" onclick="openInspectModal('${escapeHTML(work.id)}')">${escapeHTML(work.title)}</h3>
+              <div class="card-author-row">
+                <span>BY</span>
+                <span class="author-pill">${escapeHTML(work.author)}</span>
+              </div>
+
+              <div class="rationale-box">
+                <span class="rationale-label">Why It Was Added // Curator Note</span>
+                <p>${escapeHTML(work.rationale)}</p>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <a class="external-link-btn" href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHTML(safeUrl)} in a new website">
+                Visit: ${domain} ↗
+              </a>
+              <button class="btn-delete" onclick="deleteWork('${escapeHTML(work.id)}')" title="Remove from archive">✕</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Render View 2: Authors Directory
+    function renderAuthors() {
+      const container = document.getElementById('authorsGrid');
+      if (!works.length) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>NO AUTHORS INDEXED YET</h3></div>`;
+        return;
+      }
+
+      const authorMap = new Map();
+      works.forEach(w => {
+        const key = w.author.trim();
+        if (!authorMap.has(key)) {
+          authorMap.set(key, []);
+        }
+        authorMap.get(key).push(w);
+      });
+
+      const sortedAuthors = Array.from(authorMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+
+      container.innerHTML = sortedAuthors.map(([authorName, authorWorks]) => {
+        const initials = authorName
+          .split(/\s+/)
+          .map(part => part[0])
+          .slice(0, 2)
+          .join('')
+          .toUpperCase();
+
+        const years = authorWorks.map(w => Number(w.year)).sort((a, b) => a - b);
+        const spanText = years.length > 1
+          ? `${formatYear(years[0])} – ${formatYear(years[years.length - 1])}`
+          : formatYear(years[0]);
+
+        const listItems = authorWorks
+          .sort((a, b) => Number(a.year) - Number(b.year))
+          .map(w => `
+            <li class="author-work-item">
+              <div class="author-work-info">
+                <strong>${escapeHTML(w.title)}</strong>
+                <span>${escapeHTML(w.genre)} • ${escapeHTML(formatYear(w.year))}</span>
+              </div>
+              <a class="mini-link" href="${escapeHTML(sanitizeURL(w.link))}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            </li>
+          `).join('');
+
+        return `
+          <div class="author-card">
+            <div class="author-header">
+              <div class="author-monogram">${escapeHTML(initials || 'AU')}</div>
+              <div class="author-meta">
+                <h3 class="author-name">${escapeHTML(authorName)}</h3>
+                <div class="author-span">${authorWorks.length} Work(s) • ${escapeHTML(spanText)}</div>
+              </div>
+            </div>
+            <ul class="author-works-list">${listItems}</ul>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render View 3: Chronological Timeline
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      if (!works.length) {
+        container.innerHTML = `<div class="empty-state"><h3>TIMELINE IS EMPTY</h3></div>`;
+        return;
+      }
+
+      const chronological = [...works].sort((a, b) => Number(a.year) - Number(b.year));
+
+      container.innerHTML = chronological.map((w, idx) => {
+        const side = idx % 2 === 0 ? 'left' : 'right';
+        const safeUrl = sanitizeURL(w.link);
+        return `
+          <div class="timeline-node ${side}">
+            <div class="timeline-pin"></div>
+            <div class="timeline-card">
+              <span class="timeline-year-badge">${escapeHTML(formatYear(w.year))} // ${escapeHTML(w.genre.toUpperCase())}</span>
+              <div class="timeline-flex">
+                <img class="timeline-thumb" src="${w.cover}" alt="${escapeHTML(w.title)}" />
+                <div>
+                  <h3 class="timeline-title">${escapeHTML(w.title)}</h3>
+                  <div class="timeline-author">BY ${escapeHTML(w.author)}</div>
+                  <p class="timeline-note">${escapeHTML(w.rationale)}</p>
+                  <a class="mini-link" href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer">
+                    Read / View Source (${escapeHTML(getDomainLabel(safeUrl))}) ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      updateMetrics();
+      renderHighlighted();
+      renderAuthors();
+      renderTimeline();
+    }
+
+    // Square Add Modal Handlers
+    function openAddModal() {
+      document.getElementById('addWorkForm').reset();
+      uploadedCoverDataUrl = '';
+      document.getElementById('uploadPreviewBox').innerHTML = 'NO IMG';
+      document.getElementById('uploadFileName').textContent = 'Click to upload cover image (JPG, PNG, WEBP)';
+      document.getElementById('addModalBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('workTitle').focus(), 60);
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModalBackdrop').classList.remove('open');
+    }
+
+    // Image Upload with automatic Canvas resizing so localStorage stays fast & safe
+    function handleImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      document.getElementById('uploadFileName').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxW = 520;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedCoverDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('uploadPreviewBox').innerHTML =
+            `<img src="${uploadedCoverDataUrl}" alt="Cover preview" />`;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAddWork(event) {
+      event.preventDefault();
+      const title = document.getElementById('workTitle').value.trim();
+      const genre = document.getElementById('workGenre').value;
+      const author = document.getElementById('workAuthor').value.trim();
+      const year = parseInt(document.getElementById('workYear').value, 10);
+      const rationale = document.getElementById('workRationale').value.trim();
+      const link = sanitizeURL(document.getElementById('workLink').value);
+
+      if (!title || !author || Number.isNaN(year) || !rationale || !link) {
+        showToast('Please fill out all required fields.');
+        return;
+      }
+
+      const palettePairs = [
+        ['#FFE600', '#FF2E93'],
+        ['#00E676', '#1D4ED8'],
+        ['#FF5722', '#FFE600'],
+        ['#C4B5FD', '#FF2E93']
+      ];
+      const pair = palettePairs[works.length % palettePairs.length];
+
+      const coverImage = uploadedCoverDataUrl ||
+        createGenerativeCover(title, author, formatYear(year), pair[0], pair[1]);
+
+      const newWork = {
+        id: 'work-' + Date.now(),
+        title,
+        genre,
+        author,
+        year,
+        rationale,
+        link,
+        cover: coverImage
+      };
+
+      works.unshift(newWork);
+      saveWorks();
+      closeAddModal();
+      renderAll();
+      showToast(`"${title}" added to archive with live hyperlink!`);
+    }
+
+    function deleteWork(id) {
+      const target = works.find(w => w.id === id);
+      if (!target) return;
+      if (!confirm(`Remove "${target.title}" from the literary archive?`)) return;
+      works = works.filter(w => w.id !== id);
+      saveWorks();
+      renderAll();
+      showToast(`Removed "${target.title}".`);
+    }
+
+    function resetDemoData() {
+      if (!confirm('Restore the original 6 curated literary works?')) return;
+      works = [...DEFAULT_WORKS];
+      saveWorks();
+      renderAll();
+      showToast('Starter literary collection restored.');
+    }
+
+    // Dossier Detail Inspect Modal
+    function openInspectModal(id) {
+      const w = works.find(item => item.id === id);
+      if (!w) return;
+      const safeUrl = sanitizeURL(w.link);
+      const content = document.getElementById('inspectContent');
+      content.innerHTML = `
+        <div class="modal-header" style="background: var(--cobalt);">
+          <h2>Dossier // ${escapeHTML(w.genre)}</h2>
+          <button class="modal-close" onclick="closeInspectModal()">✕</button>
+        </div>
+        <div class="inspect-grid">
+          <img class="inspect-cover" src="${w.cover}" alt="${escapeHTML(w.title)}" />
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <span class="hero-sticker" style="align-self:flex-start; margin:0;">WRITTEN IN ${escapeHTML(formatYear(w.year))}</span>
+            <h2 style="font-family:var(--font-serif); font-size:1.85rem; line-height:1.1;">${escapeHTML(w.title)}</h2>
+            <div style="font-family:var(--font-mono); font-weight:700;">AUTHOR: ${escapeHTML(w.author)}</div>
+            <div class="rationale-box">
+              <span class="rationale-label">Curator's Justification</span>
+              <p>${escapeHTML(w.rationale)}</p>
+            </div>
+            <a class="external-link-btn" href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" style="margin-top:auto;">
+              Open External Website (${escapeHTML(safeUrl)}) ↗
+            </a>
+          </div>
+        </div>
+      `;
+      document.getElementById('inspectBackdrop').classList.add('open');
+    }
+
+    function closeInspectModal() {
+      document.getElementById('inspectBackdrop').classList.remove('open');
+    }
+
+    // Close modals on backdrop click or Escape key
+    document.getElementById('addModalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'addModalBackdrop') closeAddModal();
+    });
+    document.getElementById('inspectBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'inspectBackdrop') closeInspectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAddModal();
+        closeInspectModal();
+      }
+    });
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      banner.textContent = msg;
+      banner.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => banner.classList.remove('show'), 3200);
+    }
+
+    // Initial boot
+    renderAll();
+  </script>
+</body>
+</html>
